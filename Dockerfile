@@ -15,8 +15,8 @@ RUN apt-get update \
         git \
         postgresql-server-dev-${PG_MAJOR} \
     && git clone --branch ${PGVECTOR_VERSION} --depth 1 https://github.com/pgvector/pgvector.git /tmp/pgvector \
-    && make -C /tmp/pgvector \
-    && make -C /tmp/pgvector install \
+    && make -C /tmp/pgvector OPTFLAGS="" \
+    && make -C /tmp/pgvector install OPTFLAGS="" \
     && rm -rf /tmp/pgvector /var/lib/apt/lists/*
 
 FROM ${AGE_IMAGE}
